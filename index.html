@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Pink Princess 💗</title>
+
+<style>
+body{
+    margin:0;
+    font-family:-apple-system, BlinkMacSystemFont, sans-serif;
+    background:black;
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+    transition:0.8s;
+}
+
+section{display:none;padding:50px 20px;}
+.active{display:block;}
+
+button{
+    padding:14px 28px;
+    border:none;
+    border-radius:40px;
+    font-size:16px;
+    margin:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.primary{
+    background:linear-gradient(45deg,#ff4e8a,#ff8acb);
+    color:white;
+}
+
+.fun{
+    background:#ff69b4;
+    color:white;
+    position:relative;
+}
+
+#loadingBar{
+    width:0%;
+    height:8px;
+    background:#ff69b4;
+    margin-top:20px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.hearts{
+    position:fixed;
+    top:0;left:0;width:100%;height:100%;
+    pointer-events:none;overflow:hidden;
+}
+
+.heart{
+    position:absolute;
+    animation:floatUp 6s linear forwards;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.balloon{
+    position:absolute;
+    width:40px;height:60px;
+    border-radius:50%;
+    bottom:-100px;
+    animation:rise 8s linear forwards;
+}
+
+@keyframes rise{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh);}
+}
+
+.confetti{
+    position:absolute;
+    width:8px;height:8px;
+    animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+    to{transform:translateY(100vh) rotate(720deg);}
+}
+
+.curtain{
+    background:linear-gradient(to right,crimson 50%,darkred 50%);
+    height:250px;width:90%;
+    margin:20px auto;border-radius:10px;
+    transition:1s;
+}
+
+.open{background:#ffd1dc;}
+
+.gallery img{
+    width:90%;max-width:300px;
+    border-radius:15px;margin:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<section id="intro" class="active">
+<h1>From India to My Pink Princess in the USA 💗🌍</h1>
+<button class="primary" onclick="startExperience()">Start 💕</button>
+</section>
+
+<section id="loading">
+<h2>Calculating how much I love you across continents… 💗</h2>
+<div style="width:80%;margin:auto;background:#333;border-radius:10px;">
+<div id="loadingBar"></div>
+</div>
+<p id="loadingText">0%</p>
+</section>
+
+<section id="tease">
+<h2>Do you really wanna see what I made from the other side of the world? 😏💗</h2>
+<button class="primary" onclick="next('party')">Yes obviously 💖</button>
+<button class="fun" id="noBtn">No 😈</button>
+</section>
+
+<section id="party">
+<h2>Let’s Celebrate Across Time Zones 🎉💗</h2>
+<button class="primary" onclick="lights()">Turn On Lights 💡</button>
+<button class="primary" onclick="releaseBalloons()">Release Balloons 🎈</button>
+<button class="primary" id="chaosBtn" onclick="changeText()">Tap Me 😌</button>
+<button class="primary" onclick="next('cake')">Go Next 💕</button>
+</section>
+
+<section id="cake">
+<h2>Make a wish… 💫</h2>
+<p>I may be far, but I hope I’m in all of them 💗</p>
+<button class="primary" onclick="confettiBlast(); next('message');">Blow Candles 🕯️</button>
+</section>
+
+<section id="message">
+<h2>A Message From My Heart 💌</h2>
+<div class="curtain" id="curtain"></div>
+<button class="primary" onclick="openCurtain()">Open It 💖</button>
+
+<p id="loveMessage" style="display:none;max-width:600px;margin:auto;padding:15px;">
+My Pink Princess 💗💖💞<br><br>
+
+I wish I could be there to hold your hand,
+to see your smile in person,
+to celebrate you the way you deserve.
+
+But even from miles away,
+my heart chooses you every single day. 🥹💗
+
+Distance only changes the space between us —
+not the way I feel about you.
+
+You are my comfort.
+You are my chaos.
+You are my whole world. 🥹💗🥹
+
+Happy Birthday, my forever girl. 💖
+</p>
+
+<button class="primary" onclick="next('memories')">View Our Memories 📸</button>
+<button class="primary" onclick="virtualHug()">Close Your Eyes 🤍</button>
+</section>
+
+<section id="memories">
+<h2>Still My Favorite Memory 💗💖💞💗</h2>
+
+<div class="gallery">
+<img src="img1.jpg">
+<img src="img2.jpg">
+
+<video width="90%" style="max-width:300px;border-radius:15px;margin:10px;" controls>
+    <source src="bubu.mp4" type="video/mp4">
+</video>
+
+</div>
+
+<h3>No matter the distance… I choose you. 💖</h3>
+</section>
+
+<script>
+
+function startExperience(){
+    document.getElementById("bgMusic").play();
+    next("loading");
+    fakeLoading();
+    startHearts();
+}
+
+function next(id){
+    document.querySelectorAll("section").forEach(sec=>sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function fakeLoading(){
+    let width=0;
+    let bar=document.getElementById("loadingBar");
+    let text=document.getElementById("loadingText");
+    let interval=setInterval(()=>{
+        width+=5;
+        bar.style.width=width+"%";
+        text.innerText=width+"%";
+        if(width>=100){
+            clearInterval(interval);
+            setTimeout(()=>next("tease"),500);
+        }
+    },150);
+}
+
+document.getElementById("noBtn").addEventListener("touchstart",moveNo);
+document.getElementById("noBtn").addEventListener("mouseover",moveNo);
+
+function moveNo(){
+    this.style.position="absolute";
+    this.style.top=Math.random()*400+"px";
+    this.style.left=Math.random()*300+"px";
+}
+
+function lights(){
+    document.body.style.background="#2d1b4e";
+}
+
+function releaseBalloons(){
+    for(let i=0;i<15;i++){
+        let balloon=document.createElement("div");
+        balloon.className="balloon";
+        balloon.style.left=Math.random()*100+"vw";
+        balloon.style.background=`hsl(${Math.random()*360},70%,70%)`;
+        document.body.appendChild(balloon);
+        setTimeout(()=>balloon.remove(),8000);
+    }
+}
+
+function confettiBlast(){
+    for(let i=0;i<120;i++){
+        let conf=document.createElement("div");
+        conf.className="confetti";
+        conf.style.left=Math.random()*100+"vw";
+        conf.style.background=`hsl(${Math.random()*360},70%,60%)`;
+        document.body.appendChild(conf);
+        setTimeout(()=>conf.remove(),3000);
+    }
+}
+
+function openCurtain(){
+    document.getElementById("curtain").classList.add("open");
+    document.getElementById("loveMessage").style.display="block";
+}
+
+function virtualHug(){
+    alert("Close your eyes for 5 seconds...\n\nImagine me hugging you tight.\nI wish I was there.\nBut until then… this hug is yours. 🤍💗");
+}
+
+function startHearts(){
+    setInterval(()=>{
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💗";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(15+Math.random()*20)+"px";
+        document.getElementById("hearts").appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    },600);
+}
+
+const compliments=[
+"You are illegally cute 💕",
+"My favorite notification 💗",
+"My pink princess 💗💖💗💞💗",
+"My pink princess forever and always 💗💖💗💞💗💘💗",
+"My whole world 🥹💗🥹",
+"You are my whole world 🥹💗🥹",
+"The CEO of my heart 💕💗",
+"My forever favorite girl 💖💗💞"
+];
+
+function changeText(){
+    let btn=document.getElementById("chaosBtn");
+    let randomText = compliments[Math.floor(Math.random()*compliments.length)];
+    btn.innerText = randomText;
+
+    if(randomText.includes("whole world")){
+        heartBurst();
+    }
+}
+
+function heartBurst(){
+    for(let i=0;i<40;i++){
+        let burst=document.createElement("div");
+        burst.innerHTML="💗";
+        burst.style.position="fixed";
+        burst.style.left="50%";
+        burst.style.top="50%";
+        burst.style.fontSize=(15+Math.random()*25)+"px";
+        burst.style.transform=`translate(${Math.random()*200-100}px, ${Math.random()*200-100}px)`;
+        burst.style.transition="1s ease-out";
+        document.body.appendChild(burst);
+        setTimeout(()=>burst.style.opacity="0",100);
+        setTimeout(()=>burst.remove(),1000);
+    }
+}
+
+</script>
+
+</body>
+</html>
